@@ -55,12 +55,13 @@ Example:'I am happy'
 - `a` → `an` when the next word starts with a vowel or the letter `h`
 
 ---
-
+```
 ## Project Structure
 project-root/
 │── main.go
 │── README.md
 
+```
 
 ## This project is designed to be a single-file Go program.
 

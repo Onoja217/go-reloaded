@@ -1,1 +1,1 @@
-Punctuation tests are ... kinda boring ,what do you think ?
+Simply add 42 and 10 and you will see the result is 68.
