@@ -28,4 +28,5 @@ func main() {
 		fmt.Println("Error writing file:", err)
 		return
 	}
+	fmt.Println("file processed successfully")
 }
