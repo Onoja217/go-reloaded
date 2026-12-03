@@ -48,7 +48,7 @@ The command accepts exactly two arguments: the input file path and the output fi
 Create an input file:
 
 ```text
-Ready, set, go (up)!
+Ready, set, go (up) !
 1E (hex) files
 101 (bin) files
 ```
