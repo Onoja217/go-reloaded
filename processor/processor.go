@@ -14,6 +14,21 @@ func ProcessText(text string) string {
 
 		word := words[i]
 
+		// ---------- Hex ----------
+		if word == "(hex)" && len(result) > 0 {
+			if value, err := strconv.ParseInt(result[len(result)-1], 16, 64); err == nil {
+				result[len(result)-1] = strconv.FormatInt(value, 10)
+			}
+			continue
+		}
+
+		// ---------- Bin ----------
+		if word == "(bin)" && len(result) > 0 {
+			if value, err := strconv.ParseInt(result[len(result)-1], 2, 64); err == nil {
+				result[len(result)-1] = strconv.FormatInt(value, 10)
+			}
+			continue
+		}
 		// ---------- Modifier detection ----------
 		if strings.HasPrefix(word, "(") && strings.HasSuffix(word, ")") {
 
@@ -33,21 +48,6 @@ func ProcessText(text string) string {
 			continue
 		}
 
-		// ---------- Hex ----------
-		if word == "(hex)" && len(result) > 0 {
-			if value, err := strconv.ParseInt(result[len(result)-1], 16, 64); err == nil {
-				result[len(result)-1] = strconv.FormatInt(value, 10)
-			}
-			continue
-		}
-
-		// ---------- Bin ----------
-		if word == "(bin)" && len(result) > 0 {
-			if value, err := strconv.ParseInt(result[len(result)-1], 2, 64); err == nil {
-				result[len(result)-1] = strconv.FormatInt(value, 10)
-			}
-			continue
-		}
 
 		result = append(result, word)
 	}
