@@ -1,102 +1,95 @@
-# Text Processor Project (Go)
+# Go Text Processor
 
-## Project Description
-
-This project is a text processing tool written in Go that reads text from an input file, applies several transformations, and writes the processed result to an output file.
-
-The program follows good coding practices and performs multiple formatting operations on text.
-
----
+A small Go command-line program that reads a text file, applies formatting and conversion tags, and writes the processed text to an output file.
 
 ## Features
 
-### Case Transformations
+### Case transformations
 
-- `(up)` → Converts the previous word to uppercase  
-- `(low)` → Converts the previous word to lowercase  
-- `(cap)` → Capitalizes the previous word  
-- `(up, n)` → Converts the previous `n` words to uppercase  
-- `(low, n)` → Converts the previous `n` words to lowercase  
-- `(cap, n)` → Capitalizes the previous `n` words  
+Each tag transforms the word or words immediately before it:
 
----
+| Tag | Behavior |
+| --- | --- |
+| `(up)` | Uppercase the previous word |
+| `(low)` | Lowercase the previous word |
+| `(cap)` | Capitalize the previous word |
+| `(up, n)` | Uppercase the previous `n` words |
+| `(low, n)` | Lowercase the previous `n` words |
+| `(cap, n)` | Capitalize the previous `n` words |
 
-### Number Conversions
+### Number conversions
 
-- `(hex)` → Converts the hexadecimal number before the tag into decimal  
-- `(bin)` → Converts the binary number before the tag into decimal  
+- `(hex)` converts the preceding hexadecimal number to decimal.
+- `(bin)` converts the preceding binary number to decimal.
 
----
+### Text formatting
 
-### Punctuation Formatting
+- Removes spaces immediately before common punctuation marks: `, . ! ? : ;`.
+- Normalizes spacing after commas.
+- Removes whitespace inside single-quoted spans.
+- Changes `a` to `an` when the next word begins with a vowel or `h`.
 
-- Removes unnecessary spaces before punctuation marks:
+## Requirements
 
-  - `, . ! ? : ;`
+- Go 1.22.2 or newer.
 
-- Keeps grouped punctuation like:
-  - `...`
-
----
-
-### Quote Formatting
-
-- Removes spaces inside quotation marks `' '`
-
-Example:'I am happy'
-
-
----
-
-### Article Correction
-
-- Automatically converts:
-
-- `a` → `an` when the next word starts with a vowel or the letter `h`
-
----
-```
-## Project Structure
-project-root/
-│── main.go
-│── README.md
-
-```
-
-## This project is designed to be a single-file Go program.
-
----
-
-## Installation
-
-### Clone the Repository
+## Clone and run
 
 ```bash
-git clone <repository-url>
-cd project-folder
-
-Usage
-
-Run the program using:
-
+git clone https://github.com/Onoja217/go-reloaded.git
+cd go-reloaded
 go run . input.txt output.txt
+```
 
-### Example
+The command accepts exactly two arguments: the input file path and the output file path.
 
-echo "Ready, set, go (up) !" > sample.txt
+## Example
+
+Create an input file:
+
+```text
+Ready, set, go (up)!
+1E (hex) files
+101 (bin) files
+```
+
+Run the processor:
+
+```bash
 go run . sample.txt result.txt
 cat result.txt
+```
 
-Testing
+Expected output:
 
-Run tests (if any):
+```text
+Ready, set, GO!
+30 files
+5 files
+```
 
+## Tests and static checks
+
+Run the package tests and static analysis from the repository root:
+
+```bash
 go test ./...
+go vet ./...
+```
 
-Requirements
+## Project structure
 
-Go 1.18 or higher
+```text
+.
+├── main.go
+├── go.mod
+├── processor/
+│   ├── processor.go
+│   └── processor_test.go
+├── sample.txt
+└── result.txt
+```
 
-Author
+## Author
 
 Onoja Monday Ojonugba
